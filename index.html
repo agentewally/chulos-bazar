@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chulo's Bazar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🛍️ Chulo's Bazar</h1>
+        <p>Encuentra artículos únicos de nuestra venta de garaje</p>
+    </header>
+
+    <main>
+        <section id="catalog">
+            <h2>Catálogo Disponible</h2>
+            <div id="product-list" class="grid-productos">
+                <!-- Los productos se cargarán aquí automáticamente desde Google Sheets -->
+                <p>Cargando productos...</p>
+            </div>
+        </section>
+
+        <aside id="cart">
+            <h2>🛒 Tu Carrito</h2>
+            <ul id="cart-items">
+                <!-- Los ítems seleccionados aparecerán aquí -->
+            </ul>
+            <p id="cart-total">Total: $0.00</p>
+            <button id="checkout-btn" disabled>Enviar pedido por WhatsApp</button>
+        </aside>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
