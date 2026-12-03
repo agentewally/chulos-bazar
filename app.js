@@ -1,4 +1,4 @@
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz08hnJvBRLNa6FXyI9DP-z4bwP6-R_8ODP3waBiEbfDhB8Zg_a2l_OcmPuLLTTRWHM/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyOr5lj3dVidG9xV3NxXjr_RRwo-cDDQS86x9Mp6wAbx4ZBt-HsPY9lOzfmRsWFkXu3/exec'; // Pega aquí tu URL de Apps Script
 let cart = [];
 let products = [];
 
