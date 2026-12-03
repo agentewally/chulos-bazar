@@ -1,69 +1,77 @@
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyOr5lj3dVidG9xV3NxXjr_RRwo-cDDQS86x9Mp6wAbx4ZBt-HsPY9lOzfmRsWFkXu3/exec'; // Pega aquí tu URL de Apps Script
-let cart = [];
-let products = [];
+const API_URL = 'https://script.google.com/macros/s/AKfycbxOHjglOu_3-0cIsnHJj2qXdbGrS0MoFL4iG9pSHWmH77nRI4JJht7-OJ7KAUMf4fE0/exec';
+let carrito = [];
+let productosDisponibles = [];
 
-async function loadProducts() {
+async function cargarProductos() {
     try {
-        const response = await fetch(SCRIPT_URL);
-        products = await response.json();
-        renderCatalog();
+        const respuesta = await fetch(API_URL);
+        productosDisponibles = await respuesta.json();
+        renderizarCatalogo();
     } catch (error) {
         console.error('Error al cargar productos:', error);
         document.getElementById('product-list').innerHTML = '<p>Error al cargar el catálogo.</p>';
     }
 }
 
-function renderCatalog() {
-    const container = document.getElementById('product-list');
-    if (products.length === 0) {
-        container.innerHTML = '<p>No hay productos disponibles por ahora.</p>';
+function renderizarCatalogo() {
+    const contenedor = document.getElementById('product-list');
+    contenedor.innerHTML = '';
+    
+    if (productosDisponibles.length === 0) {
+        contenedor.innerHTML = '<p>No hay productos publicados por ahora.</p>';
         return;
     }
-    container.innerHTML = products.map((item, index) => `
-        <div class="producto-card">
-            <img src="${item.IMAGEN || 'https://via.placeholder.com/150'}" alt="${item.ARTÍCULO}">
-            <div>
-                <h3>${item.ARTÍCULO}</h3>
-                <p>${item['MARCA/MODELO'] || ''}</p>
-                <p class="precio">$${item['PRECIO $']}</p>
-            </div>
-            <button onclick="addToCart(${index})">Agregar al carrito</button>
-        </div>
-    `).join('');
+
+    productosDisponibles.forEach((prod, index) => {
+        const tarjeta = document.createElement('div');
+        tarjeta.className = 'producto-card';
+        tarjeta.innerHTML = `
+            <img src="${prod.IMAGEN || 'https://via.placeholder.com/180'}" alt="${prod.ARTÍCULO}">
+            <h3>${prod.ARTÍCULO}</h3>
+            <p>${prod['MARCA/MODELO'] || ''}</p>
+            <p class="precio">$${prod['PRECIO $']}</p>
+            <button onclick="agregarAlCarrito(${index})">Agregar al carrito</button>
+        `;
+        contenedor.appendChild(tarjeta);
+    });
 }
 
-function addToCart(index) {
-    const product = products[index];
-    cart.push(product);
-    updateCart();
+function agregarAlCarrito(index) {
+    const prod = productosDisponibles[index];
+    carrito.push(prod);
+    actualizarCarrito();
 }
 
-function updateCart() {
-    const cartItemsList = document.getElementById('cart-items');
-    const cartTotal = document.getElementById('cart-total');
-    const checkoutBtn = document.getElementById('checkout-btn');
+function actualizarCarrito() {
+    const lista = document.getElementById('cart-items');
+    const totalElem = document.getElementById('cart-total');
+    const btnCheckout = document.getElementById('checkout-btn');
+    
+    lista.innerHTML = '';
+    let total = 0;
 
-    cartItemsList.innerHTML = cart.map(item => `
-        <li><span>${item.ARTÍCULO}</span> <span>$${item['PRECIO $']}</span></li>
-    `).join('');
+    carrito.forEach((item) => {
+        total += Number(item['PRECIO $'] || 0);
+        const li = document.createElement('li');
+        li.innerHTML = `<span>${item.ARTÍCULO}</span> <span>$${item['PRECIO $']}</span>`;
+        lista.appendChild(li);
+    });
 
-    const total = cart.reduce((sum, item) => sum + Number(item['PRECIO $'] || 0), 0);
-    cartTotal.textContent = `Total: $${total.toFixed(2)}`;
-
-    checkoutBtn.disabled = cart.length === 0;
+    totalElem.textContent = `Total: $${total.toFixed(2)}`;
+    btnCheckout.disabled = carrito.length === 0;
 }
 
 document.getElementById('checkout-btn').addEventListener('click', () => {
-    let message = '¡Hola! Me interesa comprar los siguientes artículos de Chulo\'s Bazar:%0A';
-    cart.forEach(item => {
-        message += `- ${item.ARTÍCULO} ($${item['PRECIO $']})%0A`;
+    let mensaje = 'Hola, quiero comprar los siguientes artículos de Chulo\'s Bazar:%0A';
+    let total = 0;
+    carrito.forEach(item => {
+        mensaje += `- ${item.ARTÍCULO}: $${item['PRECIO $']}%0A`;
+        total += Number(item['PRECIO $'] || 0);
     });
-    const total = cart.reduce((sum, item) => sum + Number(item['PRECIO $'] || 0), 0);
-    message += `%0ATotal: $${total.toFixed(2)}`;
-
-    // Reemplaza con tu número de teléfono en formato internacional (ej. 521XXXXXXXXXX)
-    const phone = '525561660362'; 
-    window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+    mensaje += `%0ATotal: $${total.toFixed(2)}`;
+    
+    const telefono = '525561660362'; 
+    window.open(`https://wa.me/${telefono}?text=${mensaje}`, '_blank');
 });
 
-loadProducts();
+cargarProductos();
