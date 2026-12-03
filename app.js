@@ -1,4 +1,4 @@
-const API_URL = 'https://script.google.com/macros/s/AKfycbxOHjglOu_3-0cIsnHJj2qXdbGrS0MoFL4iG9pSHWmH77nRI4JJht7-OJ7KAUMf4fE0/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzsXEHvfqnTgCwT4JOrEk-VovCSsyjpiSPJza03Ir9Il8pFf8krwWKsp5NIgM5HSF-7/exec';
 let carrito = [];
 let productosDisponibles = [];
 
